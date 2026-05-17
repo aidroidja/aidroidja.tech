@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Aidroidja Tech for app support, feedback, and business inquiries.">
+  <title>Contact Us — Aidroidja Tech</title>
+  <link rel="icon" href="images/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="contact">
+  <div class="bg-glow" aria-hidden="true">
+    <span class="glow glow-1"></span>
+    <span class="glow glow-2"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="Aidroidja Tech logo" width="52" height="52">
+        <span class="brand-text">
+          <span class="brand-name">Aidroidja Tech</span>
+          <span class="brand-tagline">Android Developer</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="index.html#apps" data-nav="apps">Apps</a>
+        <a href="contact.html" data-nav="contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow">Get in touch</p>
+        <h1>Contact Us</h1>
+        <p class="page-lead">
+          Questions about our apps, bug reports, or partnership ideas? Send us an email — we’re happy to help.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <div class="container contact-grid">
+        <article class="contact-card contact-card--primary">
+          <div class="contact-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>
+            </svg>
+          </div>
+          <h2>Email (Gmail)</h2>
+          <p class="contact-card-desc">Official support inbox for all Aidroidja Tech apps.</p>
+          <p class="email-display">
+            <a data-site-email="mailto" href="#" class="email-link">
+              <span data-site-email="text">aidroidja@gmail.com</span>
+            </a>
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" data-site-email="mailto" href="#">Send email</a>
+            <a class="btn btn-ghost" data-site-email="gmail" href="#" target="_blank" rel="noopener noreferrer">Open in Gmail</a>
+          </div>
+          <button type="button" class="btn btn-text" id="copy-email" aria-label="Copy email address">
+            Copy email address
+          </button>
+        </article>
+
+        <article class="contact-card">
+          <span class="contact-card-icon contact-card-icon--muted" aria-hidden="true">👤</span>
+          <h2>Developer</h2>
+          <p class="contact-value">Aidroidja Tech</p>
+          <p class="contact-card-desc">Official Android app developer studio.</p>
+        </article>
+
+        <article class="contact-card">
+          <span class="contact-card-icon contact-card-icon--muted" aria-hidden="true">📍</span>
+          <h2>Location</h2>
+          <p class="contact-value">India</p>
+          <p class="contact-card-desc">Remote support available worldwide via email.</p>
+        </article>
+
+        <article class="contact-card contact-card--wide">
+          <h2>What to include in your message</h2>
+          <ul class="contact-tips">
+            <li>App name (e.g. AI Downloader)</li>
+            <li>Device model and Android version</li>
+            <li>Short description of the issue or suggestion</li>
+            <li>Screenshots if reporting a bug</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="images/logo.png" alt="" width="40" height="40">
+        <p><strong>Aidroidja Tech</strong><br>Android app developer</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="index.html#apps">Apps</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p class="footer-copy">&copy; <span id="year"></span> Aidroidja Tech · India</p>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+  <script>
+    document.getElementById("copy-email")?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(SITE.email);
+        const btn = document.getElementById("copy-email");
+        const prev = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = prev; }, 2000);
+      } catch {
+        window.location.href = `mailto:${SITE.email}`;
+      }
+    });
+  </script>
+</body>
+</html>
